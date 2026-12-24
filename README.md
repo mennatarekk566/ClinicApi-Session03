@@ -1,4 +1,4 @@
-# ClinicApi — Session 03 practice task (Patients, Doctors, Appointments)
+# ClinicApi: Session 03 practice task (Patients, Doctors, Appointments)
 
 A small ASP.NET Core Web API for the Session 03 practice task: reception books patients with doctors, and the API keeps the data consistent.
 
