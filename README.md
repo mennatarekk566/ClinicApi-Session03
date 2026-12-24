@@ -6,20 +6,25 @@ A small ASP.NET Core Web API for the Session 03 practice task: reception books p
 
 - ASP.NET Core Web API, .NET 8, controllers
 - Swagger (Swashbuckle), so every endpoint can be tried from the browser
-- EF Core 8 with **SQLite**, so it runs with no database setup: a `clinic.db` file is created and seeded on the first run
+- EF Core 8 with **SQL Server** (LocalDB) and real migrations: the database is created and the tables are migrated automatically on the first run, so there is no setup step
 - Request and response DTOs, so the JSON never walks a circle of navigation properties
 - No comments in the code
 
 ## Run it
 
 ```
-dotnet restore
 dotnet run
 ```
 
-Swagger opens at **http://localhost:5080/swagger** (the port comes from `Properties/launchSettings.json`). You can also open `ClinicApi-Session03.csproj` in Visual Studio and press F5.
+That is all. Swagger opens at **http://localhost:5080/swagger** (the port comes from `Properties/launchSettings.json`). You can also open `ClinicApi-Session03.csproj` in Visual Studio and press F5.
 
-To start from an empty database: stop the app, delete `clinic.db`, run again.
+On the first run the app creates the LocalDB database `ClinicApiSession03`, applies the migration in `Migrations/`, and seeds the data below. The connection string lives in `appsettings.json`:
+
+```
+Server=(localdb)\MSSQLLocalDB;Database=ClinicApiSession03;Trusted_Connection=True;TrustServerCertificate=True
+```
+
+To start from an empty database again: `dotnet ef database drop -f`, then run the app.
 
 ## Seeded data
 
@@ -108,6 +113,7 @@ The `ClinicApi-Session03.http` file has the same requests ready to send from Vis
 Controllers/   PatientsController, DoctorsController, AppointmentsController
 Models/        Patient, Doctor, Appointment, AppointmentStatus
 Dtos/          request and response records
-Data/          ClinicDbContext (EF Core + SQLite) and SeedData
-Program.cs     Swagger, DbContext registration, EnsureCreated and seed on startup
+Data/          ClinicDbContext (EF Core + SQL Server) and SeedData
+Migrations/    InitialCreate: Doctors, Patients and Appointments tables
+Program.cs     Swagger, DbContext registration, migrate and seed on startup
 ```
