@@ -1,0 +1,58 @@
+@host = http://localhost:5080
+
+GET {{host}}/api/patients
+
+###
+GET {{host}}/api/patients/1/appointments
+
+###
+GET {{host}}/api/patients/999/appointments
+
+###
+POST {{host}}/api/patients
+Content-Type: application/json
+
+{
+  "fullName": "Nour Adel",
+  "phone": "01000000003"
+}
+
+###
+GET {{host}}/api/doctors
+
+###
+POST {{host}}/api/doctors
+Content-Type: application/json
+
+{
+  "fullName": "Dr. Yara Sami",
+  "specialty": "Pediatrics"
+}
+
+###
+GET {{host}}/api/appointments
+
+###
+POST {{host}}/api/appointments
+Content-Type: application/json
+
+{
+  "patientId": 1,
+  "doctorId": 2,
+  "startTime": "2026-12-25T10:15:00",
+  "durationMinutes": 30
+}
+
+###
+PATCH {{host}}/api/appointments/1/status
+Content-Type: application/json
+
+{
+  "status": "Cancelled"
+}
+
+###
+DELETE {{host}}/api/patients/1
+
+###
+DELETE {{host}}/api/doctors/1
